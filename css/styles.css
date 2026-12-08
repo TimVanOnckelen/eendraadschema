@@ -1,6 +1,6 @@
 /* ROOT */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Lettertype Inter wordt lokaal meegeleverd via @fontsource/inter (zie src/main.tsx), niet via Google Fonts. */
 
 :root {
   --selectPadding: 2;

@@ -93,6 +93,19 @@ export const ContactView: React.FC = () => {
 
         <section className="card">
           <div className="card-body">
+            <h3 className="card-title"><Icon name="eye-off" />Privacy</h3>
+            <p>
+              Je schema's blijven op je eigen toestel of in je eigen Google Drive. De app zet zelf geen cookies
+              en gebruikt geen analytics of trackers.
+            </p>
+            <p>
+              <a href="privacy.html" target="_blank" rel="noopener">Lees de volledige privacyverklaring</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-body">
             <h3 className="card-title"><Icon name="scale" />Licentie</h3>
             <p>
               Deze software is uitgebracht onder de GNU General Public License v3 (GPLv3).<br />

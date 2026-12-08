@@ -191,6 +191,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 </p>
                 <p className="meta-text">
                   <a href="https://eendraadschema.goethals-jacobs.be" target="_blank" rel="noreferrer">Originele versie</a>
+                  {' · '}
+                  <a href="privacy.html" target="_blank" rel="noopener">Privacyverklaring</a>
                 </p>
                 {getDonationUrl() && (
                   <p className="meta-text start-donate">

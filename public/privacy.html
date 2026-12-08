@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacyverklaring – Eendraadschema</title>
+  <meta name="robots" content="index, follow">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: #16191f;
+      --muted: #555c68;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #e1e4e8;
+      --accent: #1f56c2;
+      --todo: #fdf5e6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e6e8ec;
+        --muted: #a2a8b3;
+        --bg: #111318;
+        --surface: #181b21;
+        --border: #2a2e37;
+        --accent: #6b9bf2;
+        --todo: #3a2f17;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-size: 13px; }
+    .todo { background: var(--todo); padding: 0 4px; border-radius: 3px; }
+    .back { display: inline-block; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Terug naar Eendraadschema</a>
+
+  <div class="card">
+    <h1>Privacyverklaring</h1>
+    <p class="muted">Laatst bijgewerkt op 8 december 2026</p>
+    <p>
+      Eendraadschema is een gratis tool om elektrische installatieschema's te tekenen, volledig in je browser.
+      In deze verklaring lees je welke gegevens daarbij verwerkt worden, door wie en waarom.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>In het kort</h2>
+    <ul>
+      <li>Je schema's blijven op je eigen toestel, in een bestand dat jij kiest of in je eigen Google Drive. Wij ontvangen ze niet.</li>
+      <li>De app zet zelf geen cookies en gebruikt geen analytics, advertenties of trackers.</li>
+      <li>Je hoeft geen account aan te maken.</li>
+      <li>Je IP-adres wordt wel verwerkt door onze hosting (Vercel) en ons netwerk (Cloudflare), zoals bij elke website.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Wie is verantwoordelijk?</h2>
+    <p>
+      <strong>Xeweb</strong><br>
+      <span class="todo">[adres invullen]</span><br>
+      Ondernemingsnummer: <span class="todo">[ondernemingsnummer invullen]</span><br>
+      E-mail: <a href="mailto:tim@xeweb.be">tim@xeweb.be</a>
+    </p>
+    <p>Voor vragen over deze verklaring of over je gegevens kan je ons op dit adres bereiken.</p>
+  </div>
+
+  <div class="card">
+    <h2>Gegevens die in je browser bewaard worden</h2>
+    <p>
+      Om de app te laten werken, bewaart je browser enkele gegevens op je eigen toestel (<em>localStorage</em> en <em>IndexedDB</em>).
+      Deze gegevens worden niet naar ons verstuurd. Je kan ze altijd wissen via de instellingen van je browser
+      (sitegegevens wissen).
+    </p>
+    <table>
+      <thead>
+        <tr><th>Naam</th><th>Doel</th><th>Bewaard</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>DB_EDS</code> (IndexedDB)</td><td>Automatisch opslaan van je laatste schema, zodat je het kan herstellen na een crash of een per ongeluk gesloten tabblad.</td><td>Tot je het wist of een nieuw schema het overschrijft</td></tr>
+        <tr><td><code>eendraadschema-theme</code></td><td>Je keuze voor licht of donker thema.</td><td>Tot je het wist</td></tr>
+        <tr><td><code>editor-left-width</code>, <code>editor-right-width</code></td><td>De breedte van de panelen in de editor.</td><td>Tot je het wist</td></tr>
+        <tr><td><code>sitplan.showGrid</code></td><td>Of het raster in het situatieschema zichtbaar is.</td><td>Tot je het wist</td></tr>
+        <tr><td><code>appDocStorage</code></td><td>Welke tips en uitleg je al gezien hebt, zodat ze niet steeds terugkomen.</td><td>Tot je het wist</td></tr>
+        <tr><td><code>eendraadschema-donation</code></td><td>Een teller en datums, zodat de bedankmelding voor donaties zelden verschijnt en wegblijft als je dat vraagt. Enkel als de donatiefunctie actief is.</td><td>Tot je het wist</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Dit zijn functionele gegevens die nodig zijn voor de werking die jij vraagt. Daarom vragen we er geen
+      toestemming voor en tonen we geen cookiebanner.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Google Drive</h2>
+    <p>Je kan schema's openen en opslaan in je eigen Google Drive. Dit gebeurt enkel als je daar zelf voor kiest.</p>
+    <ul>
+      <li>
+        <strong>Beperkte toegang:</strong> de app vraagt enkel de toestemming <code>drive.file</code>. Daarmee heeft ze
+        alleen toegang tot bestanden die je met Eendraadschema aanmaakt of opent, niet tot de rest van je Drive.
+      </li>
+      <li>
+        <strong>Rechtstreeks tussen je browser en Google:</strong> je schema's gaan van je browser rechtstreeks naar
+        Google Drive. Ze passeren niet via onze servers en wij kunnen ze niet inkijken.
+      </li>
+      <li>
+        <strong>Geen opgeslagen toegangssleutel:</strong> de toegangssleutel die Google geeft, blijft enkel in het
+        geheugen van je browser en verdwijnt zodra je het tabblad sluit. Hij wordt niet bewaard of naar ons gestuurd.
+      </li>
+      <li>
+        <strong>Geen ander gebruik:</strong> we gebruiken gegevens uit Google Drive enkel om je schema's te openen en
+        op te slaan. We delen ze met niemand, gebruiken ze niet voor advertenties en niet om AI-modellen te trainen.
+      </li>
+      <li>
+        <strong>Toegang intrekken:</strong> dat kan op elk moment via
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.
+      </li>
+    </ul>
+    <p>
+      Het gebruik van informatie die via Google API's wordt ontvangen, voldoet aan het
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+      inclusief de Limited Use-vereisten.
+    </p>
+    <p>
+      Wanneer je inlogt bij Google, verwerkt Google je gegevens volgens het eigen
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacybeleid van Google</a>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Hosting en netwerk</h2>
+    <p>
+      De website wordt gehost door <strong>Vercel Inc.</strong> en bereikt je via het netwerk van
+      <strong>Cloudflare Inc.</strong>, dat de site sneller en veiliger maakt (bv. tegen aanvallen).
+      Bij elk bezoek verwerken zij technische gegevens: je IP-adres, het tijdstip, de opgevraagde pagina en
+      informatie over je browser. Dat is nodig om de website te leveren en te beveiligen (gerechtvaardigd belang).
+    </p>
+    <p>
+      Cloudflare kan daarvoor een strikt noodzakelijke beveiligingscookie plaatsen (bv. <code>__cf_bm</code>, dat
+      ongeveer 30 minuten geldig is). Die cookie wordt niet gebruikt om je te volgen.
+    </p>
+    <p>
+      Beide bedrijven zijn gevestigd in de Verenigde Staten. Ze nemen deel aan het EU-U.S. Data Privacy Framework
+      en werken met de standaardcontractbepalingen van de Europese Commissie. Meer info:
+      <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacybeleid van Vercel</a>,
+      <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacybeleid van Cloudflare</a>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Donaties</h2>
+    <p>
+      Als je via de knop "Steun" of "Doneren" een bijdrage geeft, word je doorgestuurd naar een betaalpagina van
+      <strong>Stripe</strong>. Pas dan worden er gegevens met Stripe gedeeld. Stripe verwerkt je betaalgegevens volgens het eigen
+      <a href="https://stripe.com/be/privacy" target="_blank" rel="noopener noreferrer">privacybeleid van Stripe</a>.
+    </p>
+    <p>
+      Wij ontvangen van Stripe enkel de gegevens die nodig zijn voor onze boekhouding, zoals je naam, e-mailadres,
+      het bedrag en de datum. Nooit je volledige kaartgegevens. We bewaren die gegevens zolang de wet dat voor
+      de boekhouding verplicht, en gebruiken ze niet voor iets anders.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Contact via e-mail</h2>
+    <p>
+      Als je ons mailt, gebruiken we je e-mailadres en bericht enkel om je te antwoorden. We bewaren je bericht
+      niet langer dan nodig om je vraag af te handelen.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Je rechten</h2>
+    <p>
+      Je hebt het recht om je gegevens in te zien, te laten verbeteren of te laten wissen, en om bezwaar te maken
+      tegen een verwerking. Stuur daarvoor een e-mail naar <a href="mailto:tim@xeweb.be">tim@xeweb.be</a>.
+      Gegevens in je browser kan je zelf wissen. Je schema's beheer je zelf, in je bestanden of je Google Drive.
+    </p>
+    <p>
+      Ben je het niet eens met hoe we met je gegevens omgaan? Dan kan je een klacht indienen bij de
+      <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener noreferrer">Gegevensbeschermingsautoriteit</a>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Wijzigingen</h2>
+    <p>
+      Als de app op een manier verandert die invloed heeft op je privacy, passen we deze verklaring aan.
+      Bovenaan staat steeds de datum van de laatste wijziging.
+    </p>
+  </div>
+</main>
+</body>
+</html>
