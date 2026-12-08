@@ -382,26 +382,38 @@ td[contenteditable="true"] {
   flex: 1 1 auto;
 }
 
-@media (max-width: 1700px) {
-  .topmenu-file-dest,
-  .topmenu-status-text {
-    display: none;
-  }
+/*
+ * Compacte menubalk. TopMenu.tsx meet of alles past en zet zo nodig
+ * .topmenu-compact-1 t.e.m. -5 (cumulatief). Elke stap verbergt iets minder belangrijks.
+ */
+#topmenu.topmenu-compact-1 .topmenu-file-dest,
+#topmenu.topmenu-compact-1 .topmenu-status-text {
+  display: none;
 }
 
-@media (max-width: 1420px) {
-  .topmenu-brand-text {
-    display: none;
-  }
-  .topmenu-brand {
-    padding-right: 10px;
-  }
+#topmenu.topmenu-compact-2 .topmenu-donate-label {
+  display: none;
 }
 
-@media (max-width: 1300px) {
-  ul#minitabs > li > a .tab-label {
-    display: none;
-  }
+#topmenu.topmenu-compact-2 .topmenu-icon-btn.topmenu-donate {
+  width: 32px;
+  padding: 0;
+}
+
+#topmenu.topmenu-compact-3 .topmenu-brand-text {
+  display: none;
+}
+
+#topmenu.topmenu-compact-3 .topmenu-brand {
+  padding-right: 10px;
+}
+
+#topmenu.topmenu-compact-4 ul#minitabs > li > a .tab-label {
+  display: none;
+}
+
+#topmenu.topmenu-compact-5 .topmenu-file {
+  max-width: 140px;
 }
 
 .topmenu-right {
@@ -479,6 +491,12 @@ td[contenteditable="true"] {
 }
 
 @media (max-width: 768px) {
+  /* Op mobiel is er nooit plaats voor deze teksten (de meting in TopMenu.tsx slaat mobiel over). */
+  .topmenu-file-dest,
+  .topmenu-status-text {
+    display: none;
+  }
+
   .topmenu-icon-btn.topmenu-donate {
     width: 32px;
     padding: 0;

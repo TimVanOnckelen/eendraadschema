@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { useApp, AppView } from '../AppContext';
 import { AutoSaveIndicator } from './AutoSaveIndicator';
 import { Icon } from './Icon';
@@ -30,12 +30,66 @@ interface TopMenuProps {
   saveDestination?: SaveDestination;
 }
 
+/** Aantal stappen waarin het menu compacter wordt (zie .topmenu-compact-N in styles.css). */
+const COMPACT_LEVELS = 5;
+
 export const TopMenu: React.FC<TopMenuProps> = ({ items, currentFilename, saveDestination }) => {
   const { currentView, setCurrentView } = useApp();
   const [openSubmenu, setOpenSubmenu] = useState<number | null>(null);
   const [theme, setTheme] = useState<Theme>(getTheme);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Het menu past zich aan de beschikbare breedte aan: is er te weinig plaats, dan
+  // verbergen we stap voor stap minder belangrijke tekst (zie .topmenu-compact-N in
+  // styles.css). Zo overlapt niets, ongeacht het aantal tabbladen of de bestandsnaam.
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const left = menu.querySelector<HTMLElement>('.topmenu-left');
+    const right = menu.querySelector<HTMLElement>('.topmenu-right');
+    const tabs = menu.querySelector<HTMLElement>('#minitabs');
+    if (!left || !right || !tabs) return;
+
+    const setLevel = (level: number) => {
+      for (let i = 1; i <= COMPACT_LEVELS; i++) menu.classList.toggle(`topmenu-compact-${i}`, i <= level);
+    };
+    const fits = () => {
+      const lastTab = tabs.lastElementChild?.getBoundingClientRect();
+      const rightBox = right.getBoundingClientRect();
+      return (!lastTab || lastTab.right <= rightBox.left - 8) && menu.scrollWidth <= menu.clientWidth;
+    };
+    let frame = 0;
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      // Op mobiel staan de tabbladen in een uitklapmenu; daar niets verbergen.
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        setLevel(0);
+        return;
+      }
+      let level = 0;
+      setLevel(level);
+      while (!fits() && level < COMPACT_LEVELS) setLevel(++level);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
+    };
+
+    fit();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(menu);
+    observer.observe(right);
+    // Tekst in de rechterkant (bv. "Opgeslagen om ...") verandert zonder resize van de menubalk.
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(right, { childList: true, subtree: true, characterData: true });
+    document.fonts?.ready.then(schedule).catch(() => {});
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      mutations.disconnect();
+    };
+  }, [items.length, currentFilename, saveDestination]);
 
   // Close submenu when clicking outside
   useEffect(() => {
