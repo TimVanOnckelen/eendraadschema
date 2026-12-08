@@ -9,6 +9,7 @@ import {
 import { read_settings } from '../initialization';
 import { dialogAlert } from '../utils/DialogHelpers';
 import { Icon } from './Icon';
+import { SponsorSlot } from './SponsorSlot';
 import { IconName } from '../utils/icons';
 
 interface StartScreenProps {
@@ -150,6 +151,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         </div>
 
         <div id="autoSaveRecover"></div>
+
+        <SponsorSlot place="start" />
 
         <div className="grid grid-2 page-section">
           <section className="card">

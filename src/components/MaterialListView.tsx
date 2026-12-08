@@ -4,6 +4,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import { useApp } from '../AppContext';
+import { SponsorSlot } from './SponsorSlot';
 import { Icon } from './Icon';
 import {
   CATEGORY_ORDER,
@@ -384,6 +385,7 @@ export const MaterialListView: React.FC = () => {
             </button>
           </div>
         </div>
+        <SponsorSlot place="materials" />
       </div>
     </div>
   );

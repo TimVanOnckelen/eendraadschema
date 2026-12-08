@@ -12,6 +12,13 @@ declare global {
     readonly VITE_OPERATOR_EMAIL?: string;
     readonly VITE_OPERATOR_ADDRESS?: string;
     readonly VITE_OPERATOR_VAT?: string;
+    readonly VITE_SPONSOR_NAME?: string;
+    readonly VITE_SPONSOR_URL?: string;
+    readonly VITE_SPONSOR_TEXT?: string;
+    readonly VITE_SPONSOR_CTA?: string;
+    readonly VITE_SPONSOR_LOGO?: string;
+    readonly VITE_SPONSOR_PLACES?: string;
+    readonly VITE_SPONSOR_INVITE?: string;
   }
 
   interface ImportMeta {
