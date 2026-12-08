@@ -502,7 +502,7 @@ globalThis.exportjson = (
     
 */
 
-function json_to_structure(
+export function json_to_structure(
   text: string,
   oldstruct: Hierarchical_List = null,
   version = 0
