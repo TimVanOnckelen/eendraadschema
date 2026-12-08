@@ -8,6 +8,7 @@ import {
   getStorageBackend,
   SaveDestination,
 } from '../storage/SaveDestination';
+import { getDonationUrl } from '../utils/donation';
 
 export interface SubMenuItem {
   name: string;
@@ -72,6 +73,7 @@ export const TopMenu: React.FC<TopMenuProps> = ({ items, currentFilename, saveDe
   const destinationLabel = getStorageBackend(
     saveDestination ?? 'local-file'
   ).shortLabel;
+  const donationUrl = getDonationUrl();
   const editingView = currentView === 'editor' || currentView === 'sitplan';
   const currentItem = items.find((item) => item.view && item.view === currentView);
 
@@ -155,6 +157,16 @@ export const TopMenu: React.FC<TopMenuProps> = ({ items, currentFilename, saveDe
           autoSaver={globalThis.autoSaver}
           savedLocation={destinationLabel}
         />
+        {donationUrl && (
+          <a
+            className="topmenu-icon-btn topmenu-donate"
+            href={donationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Steun dit project"
+            aria-label="Steun dit project"
+          ><Icon name="heart" /></a>
+        )}
         <button
           type="button"
           className="topmenu-icon-btn"

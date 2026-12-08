@@ -444,6 +444,11 @@ td[contenteditable="true"] {
   color: var(--text-primary);
 }
 
+.topmenu-donate,
+.topmenu-donate:hover:not(:disabled) {
+  color: var(--danger-color);
+}
+
 ul#minitabs {
   display: flex;
   height: 100%;

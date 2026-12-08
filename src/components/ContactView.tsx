@@ -4,8 +4,10 @@
 
 import React from 'react';
 import { Icon } from './Icon';
+import { getDonationUrl } from '../utils/donation';
 
 export const ContactView: React.FC = () => {
+  const donationUrl = getDonationUrl();
   return (
     <div className="page">
       <div className="page-inner narrow">
@@ -59,6 +61,24 @@ export const ContactView: React.FC = () => {
             </p>
           </div>
         </section>
+
+        {donationUrl && (
+          <section className="card">
+            <div className="card-body">
+              <h3 className="card-title"><Icon name="heart" />Steun dit project</h3>
+              <p>
+                Eendraadschema is gratis en blijft dat ook. Vind je de tool nuttig? Met een vrijwillige bijdrage
+                steun je de verdere ontwikkeling en de hosting. Je krijgt er niets extra voor in de plaats:
+                alle functies blijven voor iedereen beschikbaar.
+              </p>
+              <p>
+                <a className="btn btn-primary" href={donationUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon name="heart" />Doneren
+                </a>
+              </p>
+            </div>
+          </section>
+        )}
 
         <section className="card">
           <div className="card-body">
