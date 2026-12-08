@@ -1,30 +1,30 @@
+/**
+ * Sessie-object.
+ *
+ * Vroeger werd hier een willekeurige, blijvende ID in localStorage bewaard
+ * ("SessionJS"). Die werd nergens gebruikt, maar een blijvende unieke
+ * identificatie is onder de ePrivacy-regels niet "strikt noodzakelijk".
+ * De ID leeft nu enkel in het geheugen en de oude sleutel wordt opgeruimd.
+ */
 export class Session {
-    private sessionKey: string = 'SessionJS';
+    private static readonly legacySessionKey: string = 'SessionJS';
     private sessionId: string;
-    private newUser: boolean = false;
 
     constructor() {
-        const storedSessionId = localStorage.getItem(this.sessionKey);
-
-        if (storedSessionId) {
-            this.sessionId = storedSessionId;
-        } else {
-            this.sessionId = this.generateRandomBase64String(22);
-            localStorage.setItem(this.sessionKey, this.sessionId);
-            this.newUser = true;
+        this.sessionId = this.generateRandomBase64String(22);
+        try {
+            localStorage.removeItem(Session.legacySessionKey);
+        } catch {
+            // localStorage niet beschikbaar (bv. private modus): niets op te ruimen
         }
     }
 
     private generateRandomBase64String(length: number): string {
         const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
         let result = '';
-        const charactersLength = characters.length;
-
         for (let i = 0; i < length; i++) {
-            const randomIndex = Math.floor(Math.random() * charactersLength);
-            result += characters[randomIndex];
+            result += characters[Math.floor(Math.random() * characters.length)];
         }
-
         return result;
     }
 
@@ -32,7 +32,8 @@ export class Session {
         return this.sessionId;
     }
 
+    /** Er wordt niet meer bijgehouden of iemand de site eerder bezocht. */
     public isNewUser(): boolean {
-        return this.newUser;
+        return false;
     }
 }

@@ -8,6 +8,10 @@ import type { AppView } from "./AppContext";
 declare global {
   interface ImportMetaEnv {
     readonly VITE_GOOGLE_CLIENT_ID?: string;
+    readonly VITE_OPERATOR_NAME?: string;
+    readonly VITE_OPERATOR_EMAIL?: string;
+    readonly VITE_OPERATOR_ADDRESS?: string;
+    readonly VITE_OPERATOR_VAT?: string;
   }
 
   interface ImportMeta {

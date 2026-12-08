@@ -4,8 +4,10 @@
 
 import React from 'react';
 import { Icon } from './Icon';
+import { useApp } from '../AppContext';
 
 export const ContactView: React.FC = () => {
+  const { setCurrentView } = useApp();
   return (
     <div className="page">
       <div className="page-inner narrow">
@@ -67,6 +69,16 @@ export const ContactView: React.FC = () => {
               Voor vragen, suggesties of het melden van bugs:<br />
               <strong>Email:</strong> <a href="mailto:tim@xeweb.be">tim@xeweb.be</a><br />
               <strong>GitHub Issues:</strong> <a target="_blank" href="https://github.com/TimVanOnckelen/eendraadschema/issues" rel="noreferrer">github.com/TimVanOnckelen/eendraadschema</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-body">
+            <h3 className="card-title"><Icon name="shield" />Privacy</h3>
+            <p>
+              Deze website plaatst geen cookies en volgt je niet. Je schema's blijven in je eigen browser.{' '}
+              <a href="#privacy" onClick={(e) => { e.preventDefault(); setCurrentView('privacy'); }}>Lees de volledige privacyverklaring</a>.
             </p>
           </div>
         </section>

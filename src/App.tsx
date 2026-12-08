@@ -10,6 +10,7 @@ import { SitPlanView } from './components/SitPlanView';
 import { PrintView } from './components/PrintView';
 import { MaterialListView } from './components/MaterialListView';
 import { DocumentationView } from './components/DocumentationView';
+import { PrivacyView } from './components/PrivacyView';
 import { ContactView } from './components/ContactView';
 import { dialogAlert } from './utils/DialogHelpers';
 import { initTheme } from './utils/theme';
@@ -192,6 +193,7 @@ const App: React.FC = () => {
     { name: "Materiaallijst", icon: "list", view: "materials" },
     { name: "Documentatie", icon: "book", view: "documentation" },
     { name: "Info/Contact", icon: "info", view: "contact" },
+    { name: "Privacy", icon: "shield", view: "privacy" },
   ];
 
   useEffect(() => {
@@ -234,7 +236,8 @@ const App: React.FC = () => {
         'Print': 'print',
         'Materiaallijst': 'materials',
         'Documentatie': 'documentation',
-        'Info/Contact': 'contact'
+        'Info/Contact': 'contact',
+        'Privacy': 'privacy'
       };
       const view = viewMap[viewName] || 'editor';
       setCurrentView(view);
@@ -387,6 +390,8 @@ const App: React.FC = () => {
         <DocumentationView />
       ) : currentView === 'contact' ? (
         <ContactView />
+      ) : currentView === 'privacy' ? (
+        <PrivacyView />
       ) : null}
     </>
   );

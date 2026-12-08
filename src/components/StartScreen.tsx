@@ -22,7 +22,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   onNewSchema,
   onLoadFile,
 }) => {
-  const { setStructure } = useApp();
+  const { setStructure, setCurrentView } = useApp();
 
   const handleLoadExample = async (nr: number) => {
     try {
@@ -190,6 +190,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 </p>
                 <p className="meta-text">
                   <a href="https://eendraadschema.goethals-jacobs.be" target="_blank" rel="noreferrer">Originele versie</a>
+                  {' · '}
+                  <a href="#privacy" onClick={(e) => { e.preventDefault(); setCurrentView('privacy'); }}>Privacy: geen cookies, geen tracking</a>
                 </p>
               </div>
             </section>

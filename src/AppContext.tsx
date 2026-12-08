@@ -7,7 +7,7 @@ import { SimpleHierarchyView } from './SimpleHierarchyView';
 import { Hierarchical_List } from './Hierarchical_List';
 import { installWebMCPTools } from './webmcp';
 
-export type AppView = 'start' | 'file' | 'editor' | 'sitplan' | 'print' | 'materials' | 'documentation' | 'contact';
+export type AppView = 'start' | 'file' | 'editor' | 'sitplan' | 'print' | 'materials' | 'documentation' | 'contact' | 'privacy';
 
 interface AppContextType {
   session: Session;
