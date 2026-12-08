@@ -7,6 +7,7 @@ export class Properties {
   dpi: number;
   currentView: string;
   disableEDSCompression: boolean; // true als we de EDS niet mogen comprimeren, false als we het mogen comprimeren
+  materiaallijst?: any; // Aanpassingen aan de materiaallijst (zie src/materials/materialList.ts)
   legacySchakelaars: boolean | null; // true als we geisoleerde schakelaars met een streepje moeten tekenen, null als we het moeten vragen
 
   constructor() {

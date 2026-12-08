@@ -541,3 +541,12 @@
     font-size: 22px;
   }
 }
+
+.card p.info-release {
+  margin: 14px 0 4px;
+  font-size: 13px;
+}
+
+.card p.info-release:first-of-type {
+  margin-top: 0;
+}

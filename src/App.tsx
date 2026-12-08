@@ -8,6 +8,7 @@ import FilePage from './components/FilePage';
 import EditorView from './components/EditorView';
 import { SitPlanView } from './components/SitPlanView';
 import { PrintView } from './components/PrintView';
+import { MaterialListView } from './components/MaterialListView';
 import { DocumentationView } from './components/DocumentationView';
 import { ContactView } from './components/ContactView';
 import { dialogAlert } from './utils/DialogHelpers';
@@ -188,6 +189,7 @@ const App: React.FC = () => {
     { name: "Eéndraadschema", icon: "schema", view: "editor" },
     { name: "Situatieschema", icon: "floorplan", view: "sitplan" },
     { name: "Print", icon: "printer", view: "print" },
+    { name: "Materiaallijst", icon: "list", view: "materials" },
     { name: "Documentatie", icon: "book", view: "documentation" },
     { name: "Info/Contact", icon: "info", view: "contact" },
   ];
@@ -230,6 +232,7 @@ const App: React.FC = () => {
         'Eéndraadschema': 'editor',
         'Situatieschema': 'sitplan',
         'Print': 'print',
+        'Materiaallijst': 'materials',
         'Documentatie': 'documentation',
         'Info/Contact': 'contact'
       };
@@ -378,6 +381,8 @@ const App: React.FC = () => {
         <SitPlanView />
       ) : currentView === 'print' ? (
         <PrintView />
+      ) : currentView === 'materials' ? (
+        <MaterialListView />
       ) : currentView === 'documentation' ? (
         <DocumentationView />
       ) : currentView === 'contact' ? (

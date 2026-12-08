@@ -547,6 +547,8 @@ function json_to_structure(
       outstruct.properties.legacySchakelaars =
         mystructure.properties.legacySchakelaars;
     else outstruct.properties.legacySchakelaars = null;
+    if (typeof mystructure.properties.materiaallijst != "undefined")
+      outstruct.properties.materiaallijst = mystructure.properties.materiaallijst;
   }
 
   // Kopieren van de paginatie voor printen

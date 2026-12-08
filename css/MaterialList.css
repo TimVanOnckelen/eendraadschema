@@ -1,0 +1,233 @@
+/**
+ * Materiaallijst
+ */
+
+.matlist-page .page-inner {
+  max-width: 1280px;
+}
+
+.matlist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.matlist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.matlist-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.matlist-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--warning-color);
+  background: var(--warning-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.matlist-card {
+  overflow: hidden;
+}
+
+.matlist-table-wrap {
+  overflow-x: auto;
+}
+
+.matlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.matlist-table th,
+.matlist-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.matlist-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.matlist-table tr.matlist-group th {
+  background: var(--surface-sunken);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.matlist-table tfoot th {
+  font-weight: 600;
+  border-bottom: none;
+  border-top: 2px solid var(--border-strong);
+}
+
+.matlist-num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.matlist-desc {
+  font-weight: 500;
+}
+
+.matlist-details {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.matlist-muted {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.matlist-empty {
+  text-align: center !important;
+  color: var(--text-muted);
+  padding: 32px !important;
+}
+
+.matlist-table input.matlist-input,
+.matlist-table select.matlist-input {
+  height: 28px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+.matlist-input-num {
+  width: 72px;
+  text-align: right;
+}
+
+.matlist-input-unit {
+  width: 48px;
+}
+
+.matlist-input-wide {
+  width: 100%;
+  min-width: 140px;
+}
+
+.matlist-category-select {
+  margin-top: 4px;
+  width: 100%;
+}
+
+.matlist-overridden {
+  border-color: var(--primary-color) !important;
+  background: var(--primary-soft) !important;
+}
+
+.matlist-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--primary-color);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.matlist-actions {
+  width: 40px;
+  text-align: right;
+}
+
+.matlist-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media print {
+  #topmenu,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .matlist-page {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .matlist-page .page-inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  .matlist-card {
+    border: none;
+    box-shadow: none;
+  }
+
+  .matlist-table,
+  .matlist-table th,
+  .matlist-table td {
+    color: #000 !important;
+    font-size: 11px;
+  }
+
+  .matlist-table thead th {
+    position: static;
+  }
+
+  .matlist-table tr {
+    page-break-inside: avoid;
+  }
+
+  .matlist-table input.matlist-input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0;
+    height: auto;
+    color: #000 !important;
+    font-size: 11px;
+  }
+
+  .matlist-table input.matlist-input::placeholder {
+    color: transparent;
+  }
+}
