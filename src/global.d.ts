@@ -20,6 +20,8 @@ declare global {
     readonly VITE_SPONSOR_PLACES?: string;
     readonly VITE_SPONSOR_INVITE?: string;
     readonly VITE_DONATE_URL?: string;
+    readonly VITE_CLOUDFLARE?: string;
+    readonly VITE_CLOUDFLARE_ANALYTICS?: string;
     readonly VITE_DONATE_LABEL?: string;
     readonly VITE_SHOP_NAME?: string;
     readonly VITE_SHOP_SEARCH_URL?: string;

@@ -18,6 +18,16 @@ const operatorEmail = env.VITE_OPERATOR_EMAIL?.trim() || 'tim@xeweb.be';
 const operatorAddress = env.VITE_OPERATOR_ADDRESS?.trim();
 const operatorVat = env.VITE_OPERATOR_VAT?.trim();
 const driveEnabled = Boolean(env.VITE_GOOGLE_CLIENT_ID?.trim());
+const usesCloudflare = env.VITE_CLOUDFLARE?.trim().toLowerCase() === 'true';
+const usesCloudflareAnalytics = usesCloudflare && env.VITE_CLOUDFLARE_ANALYTICS?.trim().toLowerCase() === 'true';
+
+// Technische beveiligingscookies die Cloudflare kan plaatsen (afhankelijk van de
+// ingeschakelde beveiliging). Strikt noodzakelijk: geen toestemming vereist.
+const cloudflareCookies: { key: string; where: string; purpose: string }[] = [
+  { key: '__cf_bm', where: 'Cookie (Cloudflare, 30 min.)', purpose: 'Onderscheidt mensen van kwaadaardige bots (beveiliging). Bevat geen gegevens waarmee je gevolgd wordt.' },
+  { key: 'cf_clearance', where: 'Cookie (Cloudflare)', purpose: 'Onthoudt dat je een beveiligingscontrole hebt doorstaan, zodat je die niet opnieuw krijgt.' },
+  { key: '_cfuvid', where: 'Cookie (Cloudflare, sessie)', purpose: 'Bescherming tegen overbelasting (rate limiting).' },
+];
 
 const localItems: { key: string; where: string; purpose: string }[] = [
   { key: 'DB_EDS', where: 'IndexedDB', purpose: 'Automatische back-up van je laatste schema, zodat je werk niet verloren gaat bij een crash of het sluiten van het venster.' },
@@ -55,10 +65,19 @@ export const PrivacyView: React.FC = () => {
         <section className="card">
           <div className="card-body">
             <h3 className="card-title"><Icon name="shield" />Cookies</h3>
-            <p>
-              Deze website plaatst <strong>geen cookies</strong>: geen analytische, geen advertentie- en geen
-              trackingcookies. Daarom krijg je ook geen cookiebanner te zien.
-            </p>
+            {usesCloudflare ? (
+              <p>
+                Deze website plaatst <strong>geen analytische, advertentie- of trackingcookies</strong>. Onze
+                beveiligingsdienst Cloudflare kan wel enkele technische cookies plaatsen om de website tegen
+                aanvallen en misbruik te beschermen. Die zijn strikt noodzakelijk; daarom krijg je geen
+                cookiebanner te zien.
+              </p>
+            ) : (
+              <p>
+                Deze website plaatst <strong>geen cookies</strong>: geen analytische, geen advertentie- en geen
+                trackingcookies. Daarom krijg je ook geen cookiebanner te zien.
+              </p>
+            )}
             <p>
               Om de applicatie te laten werken bewaren we wel enkele gegevens <strong>lokaal in je browser</strong>.
               Die worden nooit naar ons of naar derden verstuurd en zijn strikt noodzakelijk voor de dienst die je
@@ -75,7 +94,7 @@ export const PrivacyView: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {localItems.map((item) => (
+                  {[...(usesCloudflare ? cloudflareCookies : []), ...localItems].map((item) => (
                     <tr key={item.key}>
                       <td style={{ padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }}><code>{item.key}</code></td>
                       <td style={{ padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }}>{item.where}</td>
@@ -118,9 +137,27 @@ export const PrivacyView: React.FC = () => {
               EU-US Data Privacy Framework en de standaardcontractbepalingen in de verwerkersovereenkomst van
               Vercel. Meer info: <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">privacybeleid van Vercel</a>.
             </p>
+            {usesCloudflare && (
+              <p>
+                Het verkeer naar de website loopt via <strong>Cloudflare Inc.</strong> (San Francisco, VS), dat de
+                website versnelt en beschermt tegen aanvallen. Cloudflare verwerkt daarvoor dezelfde technische
+                gegevens (zoals je IP-adres) als verwerker, op basis van ons gerechtvaardigd belang bij een veilige
+                website. Doorgifte naar de VS gebeurt op basis van het EU-US Data Privacy Framework en
+                standaardcontractbepalingen. Meer info:{' '}
+                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">privacybeleid van Cloudflare</a>.
+              </p>
+            )}
+            {usesCloudflareAnalytics && (
+              <p>
+                Om te weten hoeveel mensen de tool gebruiken, gebruiken we <strong>Cloudflare Web Analytics</strong>.
+                Dat telt bezoeken zonder cookies en zonder lokale opslag, en maakt geen profiel van je over
+                websites heen. We zien enkel geanonimiseerde totalen (aantal bezoeken, pagina's, land, browser).
+              </p>
+            )}
             <p className="meta-text">
               Lettertypes en alle andere onderdelen van de applicatie worden vanaf dezelfde server geladen.
-              Er worden geen externe diensten (zoals Google Fonts, analytics of advertentienetwerken) aangesproken.
+              Er worden geen advertentienetwerken of trackingdiensten van derden gebruikt
+              {usesCloudflareAnalytics ? ', buiten de cookieloze bezoekersstatistiek hierboven' : ''}.
             </p>
           </div>
         </section>
