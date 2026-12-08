@@ -1,3 +1,4 @@
+import { noteSuccessMoment } from "../utils/donation";
 import { iconSvg } from "../utils/icons";
 import { download_by_blob } from "../importExport/importExport";
 import { SVGelement } from "../SVGelement";
@@ -163,6 +164,7 @@ async function downloadPdf() {
     });
     await result.doc.save(filename, { returnPromise: true });
     pdfStatus = { kind: "done", filename, pages: pageIndices.length, rasterized: result.rasterizedPages };
+    noteSuccessMoment();
   } catch (error) {
     console.error("PDF genereren mislukt:", error);
     pdfStatus = {

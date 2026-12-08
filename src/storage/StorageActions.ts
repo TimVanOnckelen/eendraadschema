@@ -5,6 +5,7 @@ import {
 } from "../importExport/importExport";
 import { googleDriveService } from "./GoogleDriveService";
 import { markDocumentSaved } from "./DocumentState";
+import { noteSuccessMoment } from "../utils/donation";
 import { saveCurrentStructureToGoogleDrive } from "./GoogleDriveActions";
 import {
   getSaveDestination,
@@ -34,7 +35,10 @@ export async function saveToBackend(
 ): Promise<boolean> {
   if (backendId === "google-drive") {
     const savedFile = await saveCurrentStructureToGoogleDrive(format, saveAs);
-    if (savedFile) markDocumentSaved();
+    if (savedFile) {
+      markDocumentSaved();
+      noteSuccessMoment();
+    }
     return savedFile !== null;
   }
 
@@ -42,6 +46,7 @@ export async function saveToBackend(
   setSaveDestination("local-file");
   markDocumentSaved();
   notifyDocumentStorageStateChanged();
+  noteSuccessMoment();
   return true;
 }
 

@@ -4,7 +4,7 @@
 
 import React from 'react';
 import { Icon } from './Icon';
-import { getDonationUrl } from '../utils/donation';
+import { getDonationUrl, noteDonateClicked } from '../utils/donation';
 
 export const ContactView: React.FC = () => {
   const donationUrl = getDonationUrl();
@@ -72,7 +72,7 @@ export const ContactView: React.FC = () => {
                 alle functies blijven voor iedereen beschikbaar.
               </p>
               <p>
-                <a className="btn btn-primary" href={donationUrl} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn-primary" href={donationUrl} target="_blank" rel="noopener noreferrer" onClick={noteDonateClicked}>
                   <Icon name="heart" />Doneren
                 </a>
               </p>

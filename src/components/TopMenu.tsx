@@ -8,7 +8,7 @@ import {
   getStorageBackend,
   SaveDestination,
 } from '../storage/SaveDestination';
-import { getDonationUrl } from '../utils/donation';
+import { getDonationUrl, noteDonateClicked } from '../utils/donation';
 
 export interface SubMenuItem {
   name: string;
@@ -165,7 +165,8 @@ export const TopMenu: React.FC<TopMenuProps> = ({ items, currentFilename, saveDe
             rel="noopener noreferrer"
             title="Steun dit project"
             aria-label="Steun dit project"
-          ><Icon name="heart" /></a>
+            onClick={noteDonateClicked}
+          ><Icon name="heart" /><span className="topmenu-donate-label">Steun</span></a>
         )}
         <button
           type="button"

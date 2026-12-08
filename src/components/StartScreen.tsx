@@ -9,6 +9,7 @@ import {
 import { read_settings } from '../initialization';
 import { dialogAlert } from '../utils/DialogHelpers';
 import { Icon } from './Icon';
+import { getDonationUrl, noteDonateClicked } from '../utils/donation';
 import { IconName } from '../utils/icons';
 
 interface StartScreenProps {
@@ -191,6 +192,14 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 <p className="meta-text">
                   <a href="https://eendraadschema.goethals-jacobs.be" target="_blank" rel="noreferrer">Originele versie</a>
                 </p>
+                {getDonationUrl() && (
+                  <p className="meta-text start-donate">
+                    Gratis en zonder reclame.{' '}
+                    <a href={getDonationUrl()!} target="_blank" rel="noopener noreferrer" onClick={noteDonateClicked}>
+                      <Icon name="heart" size={13} /> Steun de verdere ontwikkeling
+                    </a>
+                  </p>
+                )}
               </div>
             </section>
           </div>

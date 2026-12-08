@@ -10,6 +10,7 @@ import { SitPlanView } from './components/SitPlanView';
 import { PrintView } from './components/PrintView';
 import { MaterialListView } from './components/MaterialListView';
 import { JsonEditorView } from './components/JsonEditorView';
+import { DonationNudge } from './components/DonationNudge';
 import { DocumentationView } from './components/DocumentationView';
 import { ContactView } from './components/ContactView';
 import { dialogAlert } from './utils/DialogHelpers';
@@ -393,6 +394,7 @@ const App: React.FC = () => {
       ) : currentView === 'contact' ? (
         <ContactView />
       ) : null}
+      <DonationNudge />
     </>
   );
 };
