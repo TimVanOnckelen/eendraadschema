@@ -19,14 +19,41 @@ export const ContactView: React.FC = () => {
 
         <section className="card">
           <div className="card-body">
-            <h3 className="card-title"><Icon name="sparkle" />Wat is nieuw in versie 1.1.0</h3>
+            <h3 className="card-title"><Icon name="sparkle" />Wat is er nieuw</h3>
+
+            <p className="info-release"><strong>Nieuw</strong></p>
+            <ul>
+              <li><strong>Materiaallijst:</strong> een nieuw tabblad stelt automatisch een lijst op van beveiligingen, kabels, contactdozen, schakelaars, lichtpunten en toestellen uit het eendraadschema. Je kan aantallen aanpassen, kabellengtes en prijzen invullen en eigen regels toevoegen. De lijst wordt mee opgeslagen en kan als CSV geëxporteerd of afgedrukt worden.</li>
+              <li><strong>Verbruiker verticaal tekenen:</strong> een kring met slechts één verbruiker (bv. vaatwasmachine of pomp) kan die verbruiker in het verlengde van de kring tekenen. Zo worden schema's met veel aparte kringen een stuk smaller.</li>
+            </ul>
+
+            <p className="info-release"><strong>Versie 1.4.0</strong></p>
+            <ul>
+              <li><strong>Situatieschema herwerkt:</strong> correct zoomen en scrollen (Ctrl + scrollwiel rond de muis, spatie of middelste muisknop om te verschuiven), betrouwbaar slepen ook ingezoomd, selectierechthoek, raster met vastklikken en muren, ramen en deuren tekenen op een plattegrond.</li>
+              <li><strong>Volledig bruikbaar op gsm en tablet:</strong> de interface past zich aan kleine schermen en aanraakbediening aan.</li>
+              <li><strong>Nieuw uiterlijk:</strong> een rustig, neutraal kleurenpalet met één accentkleur en een nieuwe, eenvoudige iconenset, in licht én donker thema.</li>
+            </ul>
+
+            <p className="info-release"><strong>Versie 1.3.0</strong></p>
+            <ul>
+              <li><strong>MCP-server:</strong> laat Claude Desktop of Claude Code je schema's lezen en bewerken, met uitgebreidere tools om het schema op te bouwen.</li>
+            </ul>
+
+            <p className="info-release"><strong>Versie 1.2.0</strong></p>
+            <ul>
+              <li><strong>Google Drive:</strong> schema's rechtstreeks openen en opslaan in Google Drive, met een duidelijke keuze van opslaglocatie.</li>
+              <li><strong>Elementen aanwijzen in het schema:</strong> bij het overgaan met de muis zie je de omtrek van een element en je kan het rechtstreeks aanklikken.</li>
+              <li><strong>Vlotter zoomen</strong> met trackpad en scrollwiel, en heel wat verbeteringen aan kabelwissels in kringen.</li>
+            </ul>
+
+            <p className="info-release"><strong>Versie 1.1.0</strong></p>
             <ul>
               <li><strong>Contextmenu in de hiërarchie:</strong> rechtsklik op een element voor snelle acties zoals toevoegen, verplaatsen, dupliceren, wijzigen en verwijderen.</li>
-              <li><strong>Bovenliggend element beheren:</strong> in het eigenschappenpaneel zie je nu direct onder welk element het geselecteerde item hangt, en je kunt het via een dropdown aanpassen.</li>
-              <li><strong>Drag-and-drop verbeterd:</strong> sleep een element naar het midden van een ander element om er automatisch een kind van te maken. Bovenste/onderste zone blijft voor invoegen ervoor/erna.</li>
-              <li><strong>JSON-bestandsondersteuning:</strong> naast het klassieke <code>.eds</code>-formaat kun je schema's nu ook opslaan en openen als JSON.</li>
-              <li><strong>Darkmode:</strong> schakel eenvoudig tussen licht en donker thema voor een betere leesbaarheid en comfort.</li>
+              <li><strong>Drag-and-drop verbeterd</strong> en het bovenliggend element is aanpasbaar in het eigenschappenpaneel.</li>
+              <li><strong>JSON-bestandsondersteuning</strong> naast het klassieke <code>.eds</code>-formaat.</li>
+              <li><strong>Donkere modus.</strong></li>
             </ul>
+
             <p className="meta-text" style={{ marginTop: '12px' }}>
               <strong>Versies & Updates:</strong> <a target="_blank" href="https://github.com/TimVanOnckelen/eendraadschema/releases" rel="noreferrer">Bekijk alle releases</a>
             </p>

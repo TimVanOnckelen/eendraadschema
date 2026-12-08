@@ -363,14 +363,14 @@ td[contenteditable="true"] {
   flex: 1 1 auto;
 }
 
-@media (max-width: 1480px) {
+@media (max-width: 1700px) {
   .topmenu-file-dest,
   .topmenu-status-text {
     display: none;
   }
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1420px) {
   .topmenu-brand-text {
     display: none;
   }
@@ -379,7 +379,7 @@ td[contenteditable="true"] {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1300px) {
   ul#minitabs > li > a .tab-label {
     display: none;
   }
