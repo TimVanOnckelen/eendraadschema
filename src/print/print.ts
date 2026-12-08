@@ -1,4 +1,5 @@
 import { iconSvg } from "../utils/icons";
+import { getDonation } from "../utils/monetization";
 import { download_by_blob } from "../importExport/importExport";
 import { SVGelement } from "../SVGelement";
 import { flattenSVGfromString, htmlspecialchars } from "../general";
@@ -128,6 +129,7 @@ function renderPdfStatus() {
         (pdfStatus.rasterized.length
           ? ` Pagina ${pdfStatus.rasterized.join(", ")} bevat elementen die als afbeelding zijn opgenomen.`
           : "") +
+        donationNote() +
         `</span>`;
       break;
     case "error":
@@ -135,6 +137,16 @@ function renderPdfStatus() {
       el.innerHTML = iconSvg("alert") + `<span>${htmlspecialchars(pdfStatus.message)}</span>`;
       break;
   }
+}
+
+function donationNote(): string {
+  const donation = getDonation();
+  if (!donation) return "";
+  return (
+    ` Heeft deze gratis tool je geholpen? ` +
+    `<a class="donate-inline" href="${htmlspecialchars(donation.url)}" target="_blank" rel="noopener noreferrer">` +
+    iconSvg("heart", 14) + ` ${htmlspecialchars(donation.label)}</a>`
+  );
 }
 
 async function downloadPdf() {

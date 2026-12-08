@@ -19,6 +19,10 @@ declare global {
     readonly VITE_SPONSOR_LOGO?: string;
     readonly VITE_SPONSOR_PLACES?: string;
     readonly VITE_SPONSOR_INVITE?: string;
+    readonly VITE_DONATE_URL?: string;
+    readonly VITE_DONATE_LABEL?: string;
+    readonly VITE_SHOP_NAME?: string;
+    readonly VITE_SHOP_SEARCH_URL?: string;
   }
 
   interface ImportMeta {

@@ -5,6 +5,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useApp } from '../AppContext';
 import { SponsorSlot } from './SponsorSlot';
+import { getShop } from '../utils/monetization';
 import { Icon } from './Icon';
 import {
   CATEGORY_ORDER,
@@ -201,6 +202,7 @@ export const MaterialListView: React.FC = () => {
   const handlePrint = () => window.print();
 
   const colCount = 6 + (showPrices ? 2 : 0);
+  const shop = getShop();
 
   const renderRow = (row: MaterialRow) => {
     const isCable = row.unit === 'm';
@@ -289,7 +291,20 @@ export const MaterialListView: React.FC = () => {
             <td className="matlist-num">{total != null ? euro.format(total) : ''}</td>
           </>
         )}
-        <td className="no-print matlist-actions" />
+        <td className="no-print matlist-actions">
+          {shop && (
+            <a
+              className="btn btn-ghost btn-icon matlist-shop-link"
+              href={shop.link(row.description)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              title={`Zoek "${row.description}" op ${shop.name} (affiliate-link)`}
+              aria-label={`Zoek ${row.description} op ${shop.name}`}
+            >
+              <Icon name="cart" size={15} />
+            </a>
+          )}
+        </td>
       </tr>
     );
   };
@@ -383,6 +398,12 @@ export const MaterialListView: React.FC = () => {
             <button className="btn" onClick={addExtra}>
               <Icon name="plus" size={15} /> Regel toevoegen
             </button>
+            {shop && (
+              <p className="matlist-affiliate-note">
+                <Icon name="cart" size={13} /> Met het winkelkarretje zoek je het materiaal op {shop.name}. Dit zijn
+                affiliate-links: koop je daar iets, dan krijgt dit project een kleine commissie, zonder meerkost voor jou.
+              </p>
+            )}
           </div>
         </div>
         <SponsorSlot place="materials" />

@@ -10,6 +10,7 @@ import { read_settings } from '../initialization';
 import { dialogAlert } from '../utils/DialogHelpers';
 import { Icon } from './Icon';
 import { SponsorSlot } from './SponsorSlot';
+import { DonateButton } from './DonateButton';
 import { IconName } from '../utils/icons';
 
 interface StartScreenProps {
@@ -121,6 +122,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             <span className="badge">PDF-export</span>
             <span className="badge">SVG-export</span>
             <span className="badge">Compatibel met eendraadschema.goethals-jacobs.be</span>
+          </div>
+          <div className="start-hero-donate">
+            <DonateButton />
           </div>
         </header>
 

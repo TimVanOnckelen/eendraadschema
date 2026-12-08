@@ -143,13 +143,19 @@ export const PrivacyView: React.FC = () => {
 
         <section className="card">
           <div className="card-body">
-            <h3 className="card-title"><Icon name="heart" />Sponsoring</h3>
+            <h3 className="card-title"><Icon name="heart" />Sponsoring, affiliate-links en donaties</h3>
             <p>
               Om de tool gratis te houden kan er op enkele pagina's een duidelijk gemarkeerd sponsorvak staan.
               Dat is een gewone link met een logo dat vanaf deze website wordt geladen: er wordt niets bijgehouden
               en er worden geen gegevens met de sponsor gedeeld. Pas als je zelf op de link klikt, ga je naar de
               website van de sponsor en geldt hun privacybeleid. Sponsorvakken worden nooit mee afgedrukt of
               geëxporteerd.
+            </p>
+            <p>
+              Op de materiaallijst kunnen <strong>affiliate-links</strong> naar een webshop staan, en er kan een link
+              naar een donatiepagina zijn. Ook dat zijn gewone links: de webshop of donatiedienst krijgt pas gegevens
+              als je zelf doorklikt, en dan geldt hun privacybeleid (de webshop kan dan een cookie plaatsen om de
+              commissie toe te kennen).
             </p>
           </div>
         </section>

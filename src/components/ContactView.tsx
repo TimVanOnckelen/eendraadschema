@@ -6,6 +6,7 @@ import React from 'react';
 import { Icon } from './Icon';
 import { useApp } from '../AppContext';
 import { SponsorSlot } from './SponsorSlot';
+import { DonateButton } from './DonateButton';
 
 export const ContactView: React.FC = () => {
   const { setCurrentView } = useApp();
@@ -73,6 +74,8 @@ export const ContactView: React.FC = () => {
             </p>
           </div>
         </section>
+
+        <DonateButton variant="card" />
 
         <SponsorSlot place="contact" />
 

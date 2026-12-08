@@ -53,3 +53,63 @@
     display: none !important;
   }
 }
+
+/* Donatieknop en webshoplinks */
+.donate-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 7px 14px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+}
+
+.donate-button:hover {
+  filter: brightness(1.08);
+}
+
+.matlist-shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.matlist-shop-link:hover {
+  color: var(--primary-color);
+}
+
+.matlist-affiliate-note {
+  margin-top: 8px;
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+@media print {
+  .donate-button,
+  .donate-card,
+  .matlist-shop-link,
+  .matlist-affiliate-note {
+    display: none !important;
+  }
+}
+
+.start-hero-donate {
+  margin-top: 12px;
+}
+
+.start-hero-donate:empty {
+  display: none;
+}
+
+.donate-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
