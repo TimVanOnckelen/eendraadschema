@@ -58,6 +58,7 @@ export class Kring extends Electro_Item {
         this.props.adres = "";
         this.props.newPage = false;
         this.props.is_draaischakelaar = false;
+        this.props.verbruiker_verticaal = false;
 
         //Bepalen of er per default een kabel aanwezig is en of we zekeringen plaatsen
         let parent = this.getParent();
@@ -97,6 +98,55 @@ export class Kring extends Electro_Item {
         return ["", "Aansluiting", "Bord", "Domotica", "Domotica module (verticaal)", "Domotica gestuurde verbruiker", "Kring", "Leiding", "Meerdere verbruikers", "Splitsing", "---", "Batterij", "Bel", "Boiler", "Contactdoos", "Diepvriezer", "Droogkast", "Drukknop", "Elektriciteitsmeter", "Elektrische oven", "EV lader", "Ketel", "Koelkast", "Kookfornuis", "Lichtcircuit", "Lichtpunt", "Media", "Microgolfoven", "Motor", "Omvormer", "Overspanningsbeveiliging", "Schakelaars", "Stoomoven", "Transformator", "USB lader", "Vaatwasmachine", "Ventilator", "Verlenging", "Verwarmingstoestel", "Verbruiker", "Vrije tekst", "Warmtepomp/airco", "Wasmachine", "Zekering/differentieel", "Zonnepaneel", "---", "Aansluitpunt", "Aftakdoos", "Zeldzame symbolen"];
     }
 
+    /**
+     * Geeft het enige kind van deze kring terug indien dit kind verticaal (in het verlengde van de kring)
+     * getekend kan worden, anders null. Typisch gebruikt voor kringen met één toestel
+     * (vaatwasmachine, pomp, ...), zie issue #15.
+     */
+    getVerticaalKind(): Electro_Item | null {
+        if (this.sourcelist == null) return null;
+        let kind: Electro_Item | null = null;
+        for (let i = 0; i < this.sourcelist.data.length; ++i) {
+            const item = this.sourcelist.data[i] as Electro_Item;
+            if (!this.sourcelist.active[i] || item.parent !== this.id || item.isAttribuut()) continue;
+            if (kind !== null) return null; // meer dan één kind
+            kind = item;
+        }
+        if (kind === null) return null;
+        const nietVerticaal = ["", "Bord", "Splitsing", "Domotica", "Vrije ruimte", "Domotica module (verticaal)",
+                               "Omvormer", "Aftakdoos", "Kring", "Leiding", "Aansluiting", "Container"];
+        if (nietVerticaal.includes(kind.getType())) return null;
+        return kind;
+    }
+
+    /**
+     * Adresteksten worden gecentreerd onder een symbool geplaatst en kunnen breder zijn dan het symbool.
+     * Na rotatie steken ze boven de tekening uit. Deze functie geeft een veilige marge terug die bovenaan
+     * voorzien moet worden.
+     */
+    getVerticaalTekstMarge(kind: Electro_Item): number {
+        let marge = 0;
+        const bezoek = (item: Electro_Item) => {
+            const adres = item.props.adres;
+            if (adres != null && trimString(String(adres)) !== '') {
+                const breedte = svgTextWidth(htmlspecialchars(String(adres)), 10, 'font-style="italic"');
+                marge = Math.max(marge, breedte / 2 - 20);
+            }
+            for (let i = 0; i < this.sourcelist.data.length; ++i) {
+                if (this.sourcelist.active[i] && this.sourcelist.data[i].parent === item.id) {
+                    bezoek(this.sourcelist.data[i] as Electro_Item);
+                }
+            }
+        };
+        bezoek(kind);
+        return Math.ceil(marge);
+    }
+
+    /** True indien het opgegeven kind verticaal in het verlengde van de kring getekend moet worden. */
+    tekenKindVerticaal(kind: Electro_Item): boolean {
+        return Boolean(this.props.verbruiker_verticaal) && this.getVerticaalKind() === kind;
+    }
+
     getMaxNumChilds(): number {
         return 256;
     }
@@ -107,6 +157,7 @@ export class Kring extends Electro_Item {
         if (this.props.sturing == null) this.props.sturing = "";
         if (this.props.normaalGesloten == null) this.props.normaalGesloten = false;
         if (this.props.newPage == null) this.props.newPage = false;
+        if (this.props.verbruiker_verticaal == null) this.props.verbruiker_verticaal = false;
 
         if (this.props.bescherming == "schakelaar") this.props.bescherming = "contact"; // used to be called "schakelaar" in older saves
         
@@ -205,6 +256,11 @@ export class Kring extends Electro_Item {
         }
         
         output += ", Tekst: " + this.stringPropToHTML('tekst',10);
+
+        // Enkel aanbieden indien de kring juist één verbruiker bevat die verticaal getekend kan worden
+        if (this.getVerticaalKind() !== null) {
+            output += ", Verbruiker verticaal: " + this.checkboxPropToHTML('verbruiker_verticaal');
+        }
 
         // Only show newPage checkbox if not the first child of root node
         // nooit een newPage als dit geen kind van root is of het eerste kind van root

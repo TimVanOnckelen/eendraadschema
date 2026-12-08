@@ -770,11 +770,36 @@ export class Hierarchical_List {
 
   //-- Verticale lijn tekenen (kring links van gebruiker) --
 
-  tekenVerticaleLijnIndienKindVanKring(item: Electro_Item, mySVG: SVGelement) {
+  /**
+   * Roteert een horizontaal getekend element 90° tegen de klok in rond zijn aansluitpunt (xleft, yup),
+   * zodat het element naar boven loopt in plaats van naar rechts. Het element wordt ter plaatse aangepast.
+   * Met extraBoven kan bovenaan bijkomende ruimte voorzien worden (bv. voor uitstekende tekst).
+   */
+  roteerNaarBoven(mySVG: SVGelement, extraBoven: number = 0) {
+    const oud = { xleft: mySVG.xleft, xright: mySVG.xright, yup: mySVG.yup, ydown: mySVG.ydown };
+    mySVG.xleft = oud.yup;
+    mySVG.xright = oud.ydown;
+    mySVG.yup = oud.xright + Math.max(0, extraBoven) + 2; // +2: sommige symbolen steken net iets uit
+    mySVG.ydown = oud.xleft;
+    mySVG.data =
+      '<g transform="translate(' + mySVG.xleft + "," + mySVG.yup + ") rotate(-90) translate(" +
+      -oud.xleft + "," + -oud.yup + ')">' + mySVG.data + "</g>";
+  }
+
+  tekenVerticaleLijnIndienKindVanKring(item: Electro_Item, mySVG: SVGelement, stack: string = "vertical") {
     // Eerst checken of het wel degelijk een kind van een kring is
     let parent: Electro_Item = item.getParent() as Electro_Item;
     if (parent != null) {
       if (parent.getType() == "Kring") {
+        // Enig kind van een kring met "verbruiker verticaal": draai de tekening zodat
+        // ze in het verlengde van de kring naar boven loopt (issue #15)
+        // Dit gebeurt enkel op het niveau van de verticale stapel van de kring; in de geneste horizontale
+        // tekening van het kind zelf tekenen we niets, de lijn en het nummer komen er op het hogere niveau bij.
+        if ((parent as Kring).tekenKindVerticaal(item)) {
+          if (stack != "vertical") return;
+          this.roteerNaarBoven(mySVG, (parent as Kring).getVerticaalTekstMarge(item));
+        }
+
         let lastOrdinalInKring = 0;
 
         let myOrdinal = this.getOrdinalById(item.id);
@@ -1361,7 +1386,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening van Domotica
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1369,7 +1395,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening van meerdere verbruikers
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1381,7 +1408,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1389,7 +1417,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1397,7 +1426,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1405,7 +1435,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1423,7 +1454,8 @@ export class Hierarchical_List {
             inSVG[elementCounter] = this.data[i].toSVG(); //Maak de tekening
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
 
@@ -1464,7 +1496,8 @@ export class Hierarchical_List {
             }
             this.tekenVerticaleLijnIndienKindVanKring(
               this.data[i] as Electro_Item,
-              inSVG[elementCounter]
+              inSVG[elementCounter],
+              stack
             );
             break;
         }
