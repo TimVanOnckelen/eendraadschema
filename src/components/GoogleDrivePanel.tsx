@@ -149,7 +149,8 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6 }}>
           Open en bewaar EDS- of JSON-bestanden in uw Google Drive. Toegang is beperkt
-          tot bestanden die u met deze app opent of maakt.
+          tot bestanden die u met deze app opent of maakt.{' '}
+          <a href="privacy.html" target="_blank" rel="noopener">Privacyverklaring</a>
         </p>
 
         {!configured && (

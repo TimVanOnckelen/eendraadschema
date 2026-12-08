@@ -60,6 +60,7 @@ export const ICONS = {
 
   // Generic actions
   'plus': p('M5 12h14', 'M12 5v14'),
+  'code': p('m16 18 6-6-6-6', 'm8 6-6 6 6 6'),
   'minus': p('M5 12h14'),
   'x': p('M18 6 6 18', 'm6 6 12 12'),
   'menu': p('M4 6h16', 'M4 12h16', 'M4 18h16'),

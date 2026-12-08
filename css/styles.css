@@ -1,6 +1,6 @@
 /* ROOT */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Lettertype Inter wordt lokaal meegeleverd via @fontsource/inter (zie src/main.tsx), niet via Google Fonts. */
 
 :root {
   --selectPadding: 2;
@@ -150,6 +150,25 @@ button {
 
 button:hover:not(:disabled) {
   background: var(--hover-bg);
+}
+
+/* Links die als knop getoond worden (bv. "Doneren") krijgen dezelfde basis als <button>. */
+a.btn {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+a.btn.btn-primary,
+a.btn.btn-primary:hover {
+  color: var(--text-on-primary);
+  text-decoration: none;
 }
 
 button:disabled {
@@ -363,26 +382,38 @@ td[contenteditable="true"] {
   flex: 1 1 auto;
 }
 
-@media (max-width: 1700px) {
-  .topmenu-file-dest,
-  .topmenu-status-text {
-    display: none;
-  }
+/*
+ * Compacte menubalk. TopMenu.tsx meet of alles past en zet zo nodig
+ * .topmenu-compact-1 t.e.m. -5 (cumulatief). Elke stap verbergt iets minder belangrijks.
+ */
+#topmenu.topmenu-compact-1 .topmenu-file-dest,
+#topmenu.topmenu-compact-1 .topmenu-status-text {
+  display: none;
 }
 
-@media (max-width: 1420px) {
-  .topmenu-brand-text {
-    display: none;
-  }
-  .topmenu-brand {
-    padding-right: 10px;
-  }
+#topmenu.topmenu-compact-2 .topmenu-donate-label {
+  display: none;
 }
 
-@media (max-width: 1300px) {
-  ul#minitabs > li > a .tab-label {
-    display: none;
-  }
+#topmenu.topmenu-compact-2 .topmenu-icon-btn.topmenu-donate {
+  width: 32px;
+  padding: 0;
+}
+
+#topmenu.topmenu-compact-3 .topmenu-brand-text {
+  display: none;
+}
+
+#topmenu.topmenu-compact-3 .topmenu-brand {
+  padding-right: 10px;
+}
+
+#topmenu.topmenu-compact-4 ul#minitabs > li > a .tab-label {
+  display: none;
+}
+
+#topmenu.topmenu-compact-5 .topmenu-file {
+  max-width: 140px;
 }
 
 .topmenu-right {
@@ -442,6 +473,131 @@ td[contenteditable="true"] {
 .topmenu-icon-btn:hover:not(:disabled) {
   background: var(--hover-bg);
   color: var(--text-primary);
+}
+
+.topmenu-icon-btn.topmenu-donate {
+  width: auto;
+  gap: 5px;
+  padding: 0 8px;
+  color: var(--danger-color);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.topmenu-icon-btn.topmenu-donate:hover {
+  color: var(--danger-color);
+  background: var(--danger-soft);
+}
+
+@media (max-width: 768px) {
+  /* Op mobiel is er nooit plaats voor deze teksten (de meting in TopMenu.tsx slaat mobiel over). */
+  .topmenu-file-dest,
+  .topmenu-status-text {
+    display: none;
+  }
+
+  .topmenu-icon-btn.topmenu-donate {
+    width: 32px;
+    padding: 0;
+  }
+  .topmenu-donate-label {
+    display: none;
+  }
+}
+
+.start-donate a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donation-nudge {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px 18px 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  animation: donation-nudge-in 0.25s ease-out;
+}
+
+.donation-nudge p {
+  margin: 6px 0 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.donation-nudge-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.donation-nudge-title .ui-icon,
+.donation-nudge-title svg {
+  color: var(--danger-color);
+}
+
+.donation-nudge-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  padding: 4px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.donation-nudge-close:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.donation-nudge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.donation-nudge-actions .btn-primary {
+  text-decoration: none;
+}
+
+.donation-nudge-never {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+@keyframes donation-nudge-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donation-nudge { animation: none; }
+}
+
+@media (max-width: 768px) {
+  .donation-nudge {
+    right: 16px;
+    bottom: 16px;
+  }
 }
 
 ul#minitabs {

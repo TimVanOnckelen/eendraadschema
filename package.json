@@ -21,7 +21,10 @@
     "vite-plugin-static-copy": "^3.1.4"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "jsonc-parser": "^3.3.1",
     "jspdf": "^4.0.0",
+    "monaco-editor": "^0.52.2",
     "pako": "^2.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

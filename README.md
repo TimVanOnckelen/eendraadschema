@@ -170,6 +170,27 @@ built browser application.
 Files remain in user's Drive. App requests access only to Drive files created
 or opened through app.
 
+### Donation button
+
+The app can show a donation button (a heart in the top menu and a card on the
+Info/Contact page) that links to an external donation page, such as a
+[Stripe Payment Link](https://docs.stripe.com/payment-links) with "customers
+choose what to pay". Set the public link when building:
+
+```bash
+VITE_DONATION_URL=https://buy.stripe.com/your-link
+```
+
+Like `VITE_GOOGLE_CLIENT_ID`, the value is baked into the built application
+and therefore public; never put Stripe API keys here. Only `https://` links are
+accepted. Without the variable, no donation button is shown.
+
+Besides the buttons, a small dismissible thank-you note asks for support right
+after a success moment (a PDF export or an explicit save). To stay unobtrusive
+it only appears from the third success moment, at most once every 60 days, not
+for a year after the user clicked a donation link, and never again after
+"Niet meer tonen". This is tracked in `localStorage` only.
+
 ## Technical Stack
 
 | Tool | Purpose |

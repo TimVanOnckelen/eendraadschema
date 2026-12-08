@@ -135,9 +135,19 @@ const circuitMembers = (structure: Hierarchical_List, kringId: number): Electro_
   return members;
 };
 
-const validateSchema = () => {
-  const structure = structureOrThrow();
-  const issues: Array<{ severity: 'warning' | 'info'; elementId: number; message: string }> = [];
+export type SchemaIssue = {
+  severity: 'warning' | 'info';
+  elementId: number;
+  message: string;
+  /** Dezelfde melding in het Nederlands, voor de gebruikersinterface. */
+  messageNl: string;
+};
+
+/** Indicatieve AREI-controles op een schema. Wordt gedeeld door de MCP-tools en de JSON-editor. */
+export const collectSchemaIssues = (structure: Hierarchical_List): SchemaIssue[] => {
+  const issues: SchemaIssue[] = [];
+  const add = (severity: SchemaIssue['severity'], elementId: number, message: string, messageNl: string) =>
+    issues.push({ severity, elementId, message, messageNl });
 
   for (const id of activeIds(structure)) {
     const item = structure.getElectroItemById(id);
@@ -146,7 +156,7 @@ const validateSchema = () => {
     const label = item.props.naam ? `${type} ${item.props.naam}` : type || 'element';
 
     if (type === '') {
-      issues.push({ severity: 'info', elementId: id, message: 'Element has no type yet.' });
+      add('info', id, 'Element has no type yet.', 'Element heeft nog geen type.');
       continue;
     }
     if (type !== 'Kring') continue;
@@ -158,34 +168,39 @@ const validateSchema = () => {
     const section = item.props.kabel_is_aanwezig ? parseSection(item.props.type_kabel) : null;
 
     if (parentType === 'Bord' && (!item.props.naam || item.props.naam === '---')) {
-      issues.push({ severity: 'warning', elementId: id, message: 'Circuit directly below a board has no name.' });
+      add('warning', id, 'Circuit directly below a board has no name.', 'Kring rechtstreeks onder een bord heeft geen naam.');
     }
     if (parentType === 'Bord' && protection === 'geen') {
-      issues.push({ severity: 'warning', elementId: id, message: `${label} is directly below a board but has no protection.` });
+      add('warning', id, `${label} is directly below a board but has no protection.`,
+        `${label} hangt rechtstreeks onder een bord maar heeft geen beveiliging.`);
     }
     if (members.length === 0) {
-      issues.push({ severity: 'info', elementId: id, message: `${label} has no connected elements.` });
+      add('info', id, `${label} has no connected elements.`, `${label} heeft geen aangesloten elementen.`);
     }
 
     const sockets = members.filter(member => member.getType() === 'Contactdoos').length;
     if (sockets > MAX_SOCKETS_PER_CIRCUIT) {
-      issues.push({
-        severity: 'warning', elementId: id,
-        message: `${label} has ${sockets} socket outlets; AREI allows at most ${MAX_SOCKETS_PER_CIRCUIT} single or multiple socket outlets per circuit.`,
-      });
+      add('warning', id,
+        `${label} has ${sockets} socket outlets; AREI allows at most ${MAX_SOCKETS_PER_CIRCUIT} single or multiple socket outlets per circuit.`,
+        `${label} heeft ${sockets} contactdozen; het AREI laat maximaal ${MAX_SOCKETS_PER_CIRCUIT} enkelvoudige of meervoudige contactdozen per kring toe.`);
     }
 
     if (section !== null && !isNaN(amperage) && ['automatisch', 'differentieelautomaat'].includes(protection)) {
       const limit = MAX_AMPERAGE_PER_SECTION.find(([mm2]) => Math.abs(mm2 - section) < 0.01)?.[1];
       if (limit !== undefined && amperage > limit) {
-        issues.push({
-          severity: 'warning', elementId: id,
-          message: `${label} is protected at ${amperage} A, but a ${String(section).replace('.', ',')} mm² cable allows at most ${limit} A.`,
-        });
+        const sectionText = String(section).replace('.', ',');
+        add('warning', id,
+          `${label} is protected at ${amperage} A, but a ${sectionText} mm² cable allows at most ${limit} A.`,
+          `${label} is beveiligd op ${amperage} A, maar een kabel van ${sectionText} mm² laat maximaal ${limit} A toe.`);
       }
     }
   }
+  return issues;
+};
 
+const validateSchema = () => {
+  const issues = collectSchemaIssues(structureOrThrow())
+    .map(({ severity, elementId, message }) => ({ severity, elementId, message }));
   return {
     valid: !issues.some(issue => issue.severity === 'warning'),
     issues,

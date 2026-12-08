@@ -1,0 +1,194 @@
+/**
+ * JSON-editor
+ */
+
+.jsoned-page {
+  height: calc(100vh - var(--menu-height));
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.jsoned-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.jsoned-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.jsoned-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.jsoned-status-ok {
+  color: var(--success-color);
+  background: var(--success-soft);
+}
+
+.jsoned-status-error {
+  color: var(--danger-color);
+  background: var(--danger-soft);
+}
+
+.jsoned-status-paused {
+  color: var(--warning-color);
+  background: var(--warning-soft);
+}
+
+.jsoned-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.jsoned-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.jsoned-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jsoned-editor {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+}
+
+.jsoned-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.jsoned-load-error {
+  color: var(--danger-color);
+}
+
+.jsoned-problems {
+  display: flex;
+  flex-direction: column;
+  height: 180px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.jsoned-problems.collapsed {
+  height: auto;
+}
+
+.jsoned-problems-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.jsoned-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+}
+
+.jsoned-count-error { color: var(--danger-color); }
+.jsoned-count-warning { color: var(--warning-color); }
+.jsoned-count-info { color: var(--primary-color); }
+
+.jsoned-hint {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.jsoned-problem-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 12px;
+}
+
+.jsoned-problem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.jsoned-problem:hover {
+  background: var(--hover-bg);
+}
+
+.jsoned-problem-error > svg { color: var(--danger-color); flex-shrink: 0; }
+.jsoned-problem-warning > svg { color: var(--warning-color); flex-shrink: 0; }
+.jsoned-problem-info > svg { color: var(--primary-color); flex-shrink: 0; }
+
+.jsoned-problem-msg {
+  flex: 1;
+  min-width: 0;
+}
+
+.jsoned-problem-src,
+.jsoned-problem-loc,
+.jsoned-problem-empty {
+  color: var(--text-muted);
+}
+
+.jsoned-problem-empty {
+  padding: 8px 12px;
+}
+
+@media (max-width: 768px) {
+  .jsoned-hint {
+    display: none;
+  }
+  .jsoned-problems {
+    height: 140px;
+  }
+}

@@ -4,8 +4,10 @@
 
 import React from 'react';
 import { Icon } from './Icon';
+import { getDonationUrl, noteDonateClicked } from '../utils/donation';
 
 export const ContactView: React.FC = () => {
+  const donationUrl = getDonationUrl();
   return (
     <div className="page">
       <div className="page-inner narrow">
@@ -60,6 +62,24 @@ export const ContactView: React.FC = () => {
           </div>
         </section>
 
+        {donationUrl && (
+          <section className="card">
+            <div className="card-body">
+              <h3 className="card-title"><Icon name="heart" />Steun dit project</h3>
+              <p>
+                Eendraadschema is gratis en blijft dat ook. Vind je de tool nuttig? Met een vrijwillige bijdrage
+                steun je de verdere ontwikkeling en de hosting. Je krijgt er niets extra voor in de plaats:
+                alle functies blijven voor iedereen beschikbaar.
+              </p>
+              <p>
+                <a className="btn btn-primary" href={donationUrl} target="_blank" rel="noopener noreferrer" onClick={noteDonateClicked}>
+                  <Icon name="heart" />Doneren
+                </a>
+              </p>
+            </div>
+          </section>
+        )}
+
         <section className="card">
           <div className="card-body">
             <h3 className="card-title"><Icon name="mail" />Contact & Feedback</h3>
@@ -67,6 +87,19 @@ export const ContactView: React.FC = () => {
               Voor vragen, suggesties of het melden van bugs:<br />
               <strong>Email:</strong> <a href="mailto:tim@xeweb.be">tim@xeweb.be</a><br />
               <strong>GitHub Issues:</strong> <a target="_blank" href="https://github.com/TimVanOnckelen/eendraadschema/issues" rel="noreferrer">github.com/TimVanOnckelen/eendraadschema</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-body">
+            <h3 className="card-title"><Icon name="eye-off" />Privacy</h3>
+            <p>
+              Je schema's blijven op je eigen toestel of in je eigen Google Drive. De app zet zelf geen cookies
+              en gebruikt geen analytics of trackers.
+            </p>
+            <p>
+              <a href="privacy.html" target="_blank" rel="noopener">Lees de volledige privacyverklaring</a>
             </p>
           </div>
         </section>
