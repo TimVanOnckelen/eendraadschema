@@ -544,6 +544,24 @@
   cursor: grabbing;
 }
 
+/* Verbindingslijntje tussen een geselecteerd symbool en zijn vrij geplaatst label */
+.sitplan-label-leaders {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.sitplan-label-leaders line {
+  stroke: #d63384;
+  stroke-width: calc(1px * var(--sitplan-inverse-zoom, 1));
+  stroke-dasharray: calc(4px * var(--sitplan-inverse-zoom, 1)) calc(3px * var(--sitplan-inverse-zoom, 1));
+}
+
 .boxlabel[movable="false"] {
   cursor: default;
 }

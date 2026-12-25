@@ -596,9 +596,14 @@ export class SituationPlan {
           }
 
           let str = element.getAdres();
+          const labelrotate = ((element.labelrotate % 360) + 360) % 360 || 0;
+          const labeltransform =
+            labelrotate !== 0
+              ? ` transform="rotate(${labelrotate} ${element.labelposx} ${element.labelposy})"`
+              : "";
           svgstr += `<text x="${element.labelposx}" y="${
             element.labelposy
-          }" font-size="${fontsize}" fill="${element.getKringColor() ?? "black"}" text-anchor="middle" dominant-baseline="middle">${htmlspecialchars(
+          }"${labeltransform} font-size="${fontsize}" fill="${element.getKringColor() ?? "black"}" text-anchor="middle" dominant-baseline="middle">${htmlspecialchars(
             str
           )}</text>`;
         }
