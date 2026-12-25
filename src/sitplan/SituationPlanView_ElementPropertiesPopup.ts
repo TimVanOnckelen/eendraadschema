@@ -42,7 +42,7 @@ import { formatFloat, htmlspecialchars, trimString } from "../general";
 
 export function SituationPlanView_ElementPropertiesPopup(sitplanElement: SituationPlanElement, 
                          callbackOK: (id: number|null, adresType: string, adres: string, selectAdresLocation: string,
-                                      labelfontsize: number, scale: number, rotation: number) => void,
+                                      labelfontsize: number, scale: number, rotation: number, labelrotation?: number) => void,
                          callbackCancel: () => void = () => {},
                          options: any = {} ) {
 
@@ -341,6 +341,10 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
                         <option value="onder">Onder</option>
                     </select>
                 </div>
+                <div id="labelRotationContainer" style="display: flex; margin-bottom: 10px; align-items: center;">
+                    <label for="labelRotationInput" style="margin-right: 10px; display: inline-block; white-space: nowrap;">Rotatie label (°):</label>
+                    <input id="labelRotationInput" style="width: 100px;" type="number" min="0" max="360" step="90" value="0">
+                </div>
                 <div id="fontSizeContainer" style="display: flex; margin-bottom: 30px; align-items: center;">
                     <label for="fontSizeInput" style="margin-right: 10px; display: inline-block; white-space: nowrap;">Tekengrootte (px):</label>
                     <input id="fontSizeInput" style="width: 100px;" type="number" min="1" max="72" step="11" value="11">
@@ -383,6 +387,8 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
             const adresContainer = popupWindow.querySelector('#adresContainer') as HTMLElement;
                 const adresInput = popupWindow.querySelector('#adresInput') as HTMLInputElement;
                 const selectAdresLocation = popupWindow.querySelector('#selectAdresLocation') as HTMLSelectElement;
+            const labelRotationContainer = popupWindow.querySelector('#labelRotationContainer') as HTMLElement;
+                const labelRotationInput = popupWindow.querySelector('#labelRotationInput') as HTMLInputElement;
             const fontSizeContainer = popupWindow.querySelector('#fontSizeContainer') as HTMLElement;
                 const fontSizeInput = popupWindow.querySelector('#fontSizeInput') as HTMLInputElement;           
             const scaleInput = popupWindow.querySelector('#scaleInput') as HTMLInputElement;
@@ -410,12 +416,23 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
             selectAdresType.value = sitplanElement.getAdresType();
             adresInput.value = sitplanElement.getAdres();
             fontSizeInput.value = String(sitplanElement.labelfontsize);
-            selectAdresLocation.value = sitplanElement.getAdresLocation();
+            if (sitplanElement.labelfree) {
+                // Het label werd versleept: toon dit als extra keuze. Een andere keuze zet het label terug vast.
+                const vrij = document.createElement('option');
+                vrij.value = 'vrij';
+                vrij.textContent = 'Vrij (versleept)';
+                selectAdresLocation.appendChild(vrij);
+                selectAdresLocation.value = 'vrij';
+            } else {
+                selectAdresLocation.value = sitplanElement.getAdresLocation();
+            }
+            labelRotationInput.value = formatFloat(sitplanElement.labelrotate || 0, 2);
             selectAdresTypeChanged();
         } else { // Het gaat over een geimporteerde CSV
             if (options.toonElementZoeker == null) options.toonElementZoeker = false;
             selectContainer.style.display = 'none';
             fontSizeContainer.style.display = 'none';
+            labelRotationContainer.style.display = 'none';
             adresContainer.style.display = 'none';
         }
         scaleInput.value = formatFloat(sitplanElement.getscale()*100,6);
@@ -425,6 +442,7 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
         fontSizeInput.value = formatFloat(globalThis.structure.sitplan.defaults.fontsize,2);
         scaleInput.value = formatFloat(globalThis.structure.sitplan.defaults.scale*100,6);
         selectAdresLocation.value = 'rechts';
+        labelRotationContainer.style.display = 'none'; // enkel bij het bewerken van een bestaand symbool
     }
 
     if (options.toonElementZoeker == null) options.toonElementZoeker = true;
@@ -478,6 +496,7 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
         let returnId = (trimString(electroItemIdInput.value) == '' ? null : Number(electroItemIdInput.value));
         if (!(isNumeric(scaleInput.value)) || (Number(scaleInput.value) <= 0)) scaleInput.value = String(globalThis.structure.sitplan.defaults.scale*100);
         if (!(isNumeric(rotationInput.value))) rotationInput.value = String(0);
+        if (!(isNumeric(labelRotationInput.value))) labelRotationInput.value = String(0);
         
         if (setDefaultCheckbox.checked) {
             if ( (sitplanElement == null) || ( (sitplanElement != null) && (sitplanElement.getElectroItemId() != null) ) )
@@ -485,7 +504,7 @@ export function SituationPlanView_ElementPropertiesPopup(sitplanElement: Situati
             globalThis.structure.sitplan.defaults.scale = Number(scaleInput.value)/100;
         }
         closePopup(); // We close the popup first to avoid that an error somewhere leaves it open
-        callbackOK(returnId, selectAdresType.value, adresInput.value, selectAdresLocation.value, Number(fontSizeInput.value), Number(scaleInput.value)/100, Number(rotationInput.value));
+        callbackOK(returnId, selectAdresType.value, adresInput.value, selectAdresLocation.value, Number(fontSizeInput.value), Number(scaleInput.value)/100, Number(rotationInput.value), Number(labelRotationInput.value));
     };
 
     cancelButton.onclick = () => {

@@ -702,6 +702,23 @@ export class SituationPlanView {
         this.editSelectedBox.bind(this),
         "Enter"
       );
+      if (sitPlanElement.movable && sitPlanElement.getAdres() !== "") {
+        this.contextMenu.addMenuItem(
+          "Draai label",
+          () => {
+            this.rotateSelectedLabels(90);
+          },
+          ""
+        );
+        if (sitPlanElement.labelfree || sitPlanElement.labelrotate)
+          this.contextMenu.addMenuItem(
+            "Label terugzetten",
+            () => {
+              this.resetSelectedLabels();
+            },
+            ""
+          );
+      }
       this.contextMenu.addLine();
     }
 
@@ -932,60 +949,106 @@ export class SituationPlanView {
       sitPlanElement.rotate
     );
 
-    // Berekken de x/left positie van het label
-    const adreslocation = sitPlanElement.getAdresLocation();
-    switch (adreslocation) {
-      case "links":
-        sitPlanElement.labelposx =
-          sitPlanElement.posx -
-          forbiddenLabelZone.width / 2 -
-          boxlabel.offsetWidth / 2;
-        break;
-      case "rechts":
-        sitPlanElement.labelposx =
-          sitPlanElement.posx +
-          forbiddenLabelZone.width / 2 +
-          boxlabel.offsetWidth / 2;
-        break;
-      default:
-        sitPlanElement.labelposx = sitPlanElement.posx;
-    }
-    const left = `${sitPlanElement.labelposx - boxlabel.offsetWidth / 2}px`;
-    if (boxlabel.style.left != left) boxlabel.style.left = left; // Vermijd aanpassingen DOM indien niet nodig
+    const labelrotate = ((sitPlanElement.labelrotate % 360) + 360) % 360 || 0;
+    const transform = `rotate(${labelrotate}deg)`;
+    if (boxlabel.style.transform != transform) boxlabel.style.transform = transform; // Vermijd aanpassingen DOM indien niet nodig
 
-    // Bereken de y/top positie van het label
-    // Deze bevat wat meer complexe trickery om alles min of meer overeen te doen komen tussen print en scherm
+    const adreslocation = sitPlanElement.getAdresLocation();
+    let left: string;
     let top: string;
-    switch (adreslocation) {
-      case "boven": {
-        top = `${
-          sitPlanElement.posy -
-          forbiddenLabelZone.height / 2 -
-          boxlabel.offsetHeight * 0.8
-        }px`;
-        sitPlanElement.labelposy =
-          sitPlanElement.posy -
-          forbiddenLabelZone.height / 2 -
-          (boxlabel.offsetHeight * 0.5) / 2;
-        break;
+
+    if (sitPlanElement.labelfree || labelrotate !== 0) {
+      // Vrij geplaatst en/of gedraaid label: we rekenen met het middelpunt van het label.
+      // Het label wordt op het scherm (CSS) en in de print (SVG) rond dit middelpunt gedraaid.
+      let cx: number, cy: number;
+      if (sitPlanElement.labelfree) {
+        cx = sitPlanElement.posx + sitPlanElement.labeloffsetx;
+        cy = sitPlanElement.posy + sitPlanElement.labeloffsety;
+      } else {
+        // De tekst zelf is ongeveer 60% van de hoogte van de DIV
+        const labelZone = getRotatedRectangleSize(
+          boxlabel.offsetWidth,
+          boxlabel.offsetHeight * 0.6,
+          labelrotate
+        );
+        cx = sitPlanElement.posx;
+        cy = sitPlanElement.posy;
+        switch (adreslocation) {
+          case "links":
+            cx -= forbiddenLabelZone.width / 2 + labelZone.width / 2;
+            break;
+          case "rechts":
+            cx += forbiddenLabelZone.width / 2 + labelZone.width / 2;
+            break;
+          case "boven":
+            cy -= forbiddenLabelZone.height / 2 + labelZone.height / 2;
+            break;
+          case "onder":
+            cy += forbiddenLabelZone.height / 2 + labelZone.height / 2;
+            break;
+        }
       }
-      case "onder": {
-        top = `${
-          sitPlanElement.posy +
-          forbiddenLabelZone.height / 2 -
-          boxlabel.offsetHeight * 0.2
-        }px`;
-        sitPlanElement.labelposy =
-          sitPlanElement.posy +
-          forbiddenLabelZone.height / 2 +
-          (boxlabel.offsetHeight * 0.7) / 2;
-        break;
+      sitPlanElement.labelposx = cx;
+      sitPlanElement.labelposy = cy;
+      left = `${cx - boxlabel.offsetWidth / 2}px`;
+      top = `${cy - boxlabel.offsetHeight / 2}px`;
+    } else {
+      // Berekken de x/left positie van het label
+      switch (adreslocation) {
+        case "links":
+          sitPlanElement.labelposx =
+            sitPlanElement.posx -
+            forbiddenLabelZone.width / 2 -
+            boxlabel.offsetWidth / 2;
+          break;
+        case "rechts":
+          sitPlanElement.labelposx =
+            sitPlanElement.posx +
+            forbiddenLabelZone.width / 2 +
+            boxlabel.offsetWidth / 2;
+          break;
+        default:
+          sitPlanElement.labelposx = sitPlanElement.posx;
       }
-      default:
-        top = `${sitPlanElement.posy - boxlabel.offsetHeight / 2}px`;
-        sitPlanElement.labelposy = sitPlanElement.posy + 1;
+      left = `${sitPlanElement.labelposx - boxlabel.offsetWidth / 2}px`;
+
+      // Bereken de y/top positie van het label
+      // Deze bevat wat meer complexe trickery om alles min of meer overeen te doen komen tussen print en scherm
+      switch (adreslocation) {
+        case "boven": {
+          top = `${
+            sitPlanElement.posy -
+            forbiddenLabelZone.height / 2 -
+            boxlabel.offsetHeight * 0.8
+          }px`;
+          sitPlanElement.labelposy =
+            sitPlanElement.posy -
+            forbiddenLabelZone.height / 2 -
+            (boxlabel.offsetHeight * 0.5) / 2;
+          break;
+        }
+        case "onder": {
+          top = `${
+            sitPlanElement.posy +
+            forbiddenLabelZone.height / 2 -
+            boxlabel.offsetHeight * 0.2
+          }px`;
+          sitPlanElement.labelposy =
+            sitPlanElement.posy +
+            forbiddenLabelZone.height / 2 +
+            (boxlabel.offsetHeight * 0.7) / 2;
+          break;
+        }
+        default:
+          top = `${sitPlanElement.posy - boxlabel.offsetHeight / 2}px`;
+          sitPlanElement.labelposy = sitPlanElement.posy + 1;
+      }
     }
+    if (boxlabel.style.left != left) boxlabel.style.left = left; // Vermijd aanpassingen DOM indien niet nodig
     if (boxlabel.style.top != top) boxlabel.style.top = top; // Vermijd aanpassingen DOM indien niet nodig
+
+    if (sitPlanElement.labelfree && this.selected.includes(sitPlanElement.boxref))
+      this.updateLeaderLines();
 
     if (this.sitplan.activePage == sitPlanElement.page) {
       if (boxlabel.classList.contains("hidden"))
@@ -1099,6 +1162,144 @@ export class SituationPlanView {
   }
 
   /**
+   * Geeft het middelpunt van het label terug zoals het momenteel op het scherm staat (papiercoördinaten).
+   */
+  private getLabelCenter(sitPlanElement: SituationPlanElement): { x: number; y: number } | null {
+    const boxlabel = sitPlanElement.boxlabelref as HTMLElement | null;
+    if (!boxlabel) return null;
+    const left = parseFloat(boxlabel.style.left);
+    const top = parseFloat(boxlabel.style.top);
+    if (!isFinite(left) || !isFinite(top)) return null;
+    return { x: left + boxlabel.offsetWidth / 2, y: top + boxlabel.offsetHeight / 2 };
+  }
+
+  /**
+   * Tekent een fijn lijntje tussen elk geselecteerd symbool en zijn vrij geplaatst label,
+   * zodat zichtbaar blijft welk label bij welk symbool hoort.
+   */
+  private leaderLayer: SVGSVGElement | null = null;
+
+  private updateLeaderLines() {
+    if (this.disposed || !this.paper) return;
+    const SVGNS = "http://www.w3.org/2000/svg";
+    let lines = "";
+    for (const box of this.selected.getAllSelected()) {
+      const element: SituationPlanElement | null = (box as any)?.sitPlanElementRef;
+      if (!element || !element.labelfree || !element.boxlabelref) continue;
+      if (element.page != this.sitplan.activePage) continue;
+      if (element.getAdres() === "") continue;
+      const center = this.getLabelCenter(element);
+      if (!center) continue;
+      lines += `<line x1="${element.posx}" y1="${element.posy}" x2="${center.x}" y2="${center.y}"/>`;
+    }
+    if (lines === "") {
+      if (this.leaderLayer) this.leaderLayer.innerHTML = "";
+      return;
+    }
+    if (!this.leaderLayer || this.leaderLayer.parentElement !== this.paper) {
+      this.leaderLayer = document.createElementNS(SVGNS, "svg") as SVGSVGElement;
+      this.leaderLayer.setAttribute("class", "sitplan-label-leaders");
+      this.paper.append(this.leaderLayer);
+    }
+    this.leaderLayer.innerHTML = lines;
+  }
+
+  /**
+   * Versleept enkel het label van een symbool. Het label wordt hierdoor "vrij": het staat los van de
+   * positie-instelling (links/rechts/boven/onder) en van de rotatie van het symbool, maar volgt het symbool
+   * wel wanneer dit verplaatst wordt.
+   */
+  private startLabelDrag(event: PointerEvent, element: SituationPlanElement) {
+    const startCenter = this.getLabelCenter(element);
+    if (!startCenter) return;
+
+    const startClient = { x: event.clientX, y: event.clientY };
+    const startPaper = this.clientToPaper(event.clientX, event.clientY);
+    const before = {
+      labelfree: element.labelfree,
+      labeloffsetx: element.labeloffsetx,
+      labeloffsety: element.labeloffsety,
+    };
+    let moved = false;
+
+    this.trackPointer(
+      event.pointerId,
+      (ev) => {
+        if (!moved) {
+          if (
+            Math.hypot(ev.clientX - startClient.x, ev.clientY - startClient.y) <
+            DRAG_THRESHOLD_PX
+          )
+            return;
+          moved = true;
+          this.paper.classList.add("dragging");
+        }
+        ev.preventDefault();
+        const p = this.clientToPaper(ev.clientX, ev.clientY);
+        let dx = p.x - startPaper.x;
+        let dy = p.y - startPaper.y;
+        if (ev.shiftKey) {
+          // Beperk tot horizontaal of verticaal
+          if (Math.abs(dx) > Math.abs(dy)) dy = 0;
+          else dx = 0;
+        }
+        element.labelfree = true;
+        element.labeloffsetx = startCenter.x + dx - element.posx;
+        element.labeloffsety = startCenter.y + dy - element.posy;
+        this.updateLabelPosition(element);
+      },
+      (_ev, cancelled) => {
+        this.paper.classList.remove("dragging");
+        if (!moved) return;
+        if (cancelled) {
+          Object.assign(element, before);
+          this.updateLabelPosition(element);
+          this.updateLeaderLines();
+          return;
+        }
+        globalThis.undostruct.store();
+        this.emit(SITPLAN_EVENTS.selectionChange);
+      }
+    );
+  }
+
+  /**
+   * Zet het label van de geselecteerde symbolen terug op zijn standaardplaats naast het symbool.
+   */
+  resetSelectedLabels() {
+    let changed = false;
+    for (const box of this.selected.getAllSelected()) {
+      const element: SituationPlanElement | null = (box as any)?.sitPlanElementRef;
+      if (!element || !element.boxlabelref || element.movable === false) continue;
+      if (!element.labelfree && !element.labelrotate) continue;
+      element.labelfree = false;
+      element.labeloffsetx = 0;
+      element.labeloffsety = 0;
+      element.labelrotate = 0;
+      this.updateLabelPosition(element);
+      changed = true;
+    }
+    this.updateLeaderLines();
+    if (changed) globalThis.undostruct.store();
+  }
+
+  /**
+   * Draait enkel het label van de geselecteerde symbolen, los van het symbool zelf.
+   */
+  rotateSelectedLabels(degrees: number) {
+    let changed = false;
+    for (const box of this.selected.getAllSelected()) {
+      const element: SituationPlanElement | null = (box as any)?.sitPlanElementRef;
+      if (!element || !element.boxlabelref || element.movable === false) continue;
+      element.labelrotate = ((((element.labelrotate || 0) + degrees) % 360) + 360) % 360;
+      this.updateLabelPosition(element);
+      changed = true;
+    }
+    this.updateLeaderLines();
+    if (changed) globalThis.undostruct.store();
+  }
+
+  /**
    * Werkt de positie van het symbool bij op de DOM indien nodig.
    * Berekent de positie van het label en werkt deze bij op de DOM indien nodig
    *     *
@@ -1195,6 +1396,7 @@ export class SituationPlanView {
   private selectionChanged() {
     if (this.disposed) return;
     this.refreshHandles();
+    this.updateLeaderLines();
     globalThis.undostruct?.updateSelectedBoxes();
     this.emit(SITPLAN_EVENTS.selectionChange);
     if (this.layerManager && this.layerManager.isVisible()) {
@@ -1840,7 +2042,14 @@ export class SituationPlanView {
     if (sitPlanElement.movable === false) return;
 
     event.preventDefault();
-    this.startDrag(event, sitPlanElement);
+    // Slepen aan het label verplaatst enkel het label, slepen aan het symbool verplaatst beide
+    if (
+      event.currentTarget === sitPlanElement.boxlabelref &&
+      !additive &&
+      this.selected.length() === 1
+    )
+      this.startLabelDrag(event, sitPlanElement);
+    else this.startDrag(event, sitPlanElement);
   };
 
   /**
@@ -1995,6 +2204,7 @@ export class SituationPlanView {
     function rotateLabel(pic, cycle) {
       const locations = ["boven", "rechts", "onder", "links"];
       if (pic == null) return;
+      if (pic.labelfree) return; // een vrij geplaatst label staat los van de rotatie van het symbool
       const index = locations.indexOf(pic.getAdresLocation());
       pic.setAdresLocation(locations[(index + cycle + 4) % 4]);
     }
@@ -2554,12 +2764,23 @@ export class SituationPlanView {
           adreslocation,
           labelfontsize,
           scale,
-          rotate
+          rotate,
+          labelrotate
         ) => {
           this.attachArrowKeys();
           if (electroid != null) {
             sitPlanElement.setElectroItemId(electroid);
-            sitPlanElement.setAdres(adrestype, adres, adreslocation);
+            if (adreslocation === "vrij") {
+              // Label blijft staan waar de gebruiker het naartoe sleepte
+              sitPlanElement.setAdres(adrestype, adres, sitPlanElement.getAdresLocation());
+            } else {
+              sitPlanElement.setAdres(adrestype, adres, adreslocation);
+              sitPlanElement.labelfree = false;
+              sitPlanElement.labeloffsetx = 0;
+              sitPlanElement.labeloffsety = 0;
+            }
+            if (labelrotate != null && isFinite(labelrotate))
+              sitPlanElement.labelrotate = ((labelrotate % 360) + 360) % 360;
           }
           sitPlanElement.labelfontsize = labelfontsize;
           sitPlanElement.setscale(scale);
@@ -2567,6 +2788,7 @@ export class SituationPlanView {
 
           this.updateBoxContent(sitPlanElement); //content needs to be updated first to know the size of the box
           this.updateSymbolAndLabelPosition(sitPlanElement);
+          this.updateLeaderLines();
           globalThis.undostruct.store();
         },
         /* Cancel button callback */

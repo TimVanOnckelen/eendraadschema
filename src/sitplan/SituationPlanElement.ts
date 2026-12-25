@@ -109,6 +109,14 @@ export class SituationPlanElement {
   public labelposy = 0;
   public labelfontsize = 11;
 
+  // -- Vrij geplaatst label --
+  //    Indien labelfree true is, staat het label los van adreslocation en van de rotatie van het symbool.
+  //    De positie wordt dan bepaald door een offset van het midden van het label t.o.v. het midden van het symbool.
+  public labelfree = false;
+  public labeloffsetx = 0;
+  public labeloffsety = 0;
+  public labelrotate = 0; // rotatie van het label zelf in graden, onafhankelijk van de rotatie van het symbool
+
   // -- Een vlag om de situationplanview te laten weten dat de box content moet geupdated worden
   public needsViewUpdate = false;
 
@@ -851,6 +859,11 @@ export class SituationPlanElement {
 
       labelfontsize: this.labelfontsize,
 
+      labelfree: this.labelfree,
+      labeloffsetx: this.labeloffsetx,
+      labeloffsety: this.labeloffsety,
+      labelrotate: this.labelrotate,
+
       adrestype: this.adrestype,
       adres: this.adres,
       adreslocation: this.adreslocation,
@@ -906,6 +919,11 @@ export class SituationPlanElement {
     this.labelposy = json.labelposy != null ? json.labelposy : this.posy;
 
     this.labelfontsize = json.labelfontsize != null ? json.labelfontsize : 11;
+
+    this.labelfree = json.labelfree === true;
+    this.labeloffsetx = isFinite(json.labeloffsetx) ? Number(json.labeloffsetx) : 0;
+    this.labeloffsety = isFinite(json.labeloffsety) ? Number(json.labeloffsety) : 0;
+    this.labelrotate = isFinite(json.labelrotate) ? Number(json.labelrotate) : 0;
 
     this.adrestype = json.adrestype != null ? json.adrestype : "manueel";
     this.adres = json.adres;
